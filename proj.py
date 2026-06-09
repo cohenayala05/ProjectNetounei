@@ -228,7 +228,9 @@ with tab5:
             "Loan Amount": "סך הון מושקע בתיק ($)",
             "סטטוס הלוואה": "סטטוס הלוואה"
         },
-        color_discrete_map={"תקין (0)": "#9b59b6", "כשל פירעון (1)": "#f56bbe"} # סגול לתקין, כתום לכשל
+       
+        color_discrete_map={0: "#9b59b6", 1: "#f56bbe"}
+       # color_discrete_map={"תקין (0)": "#9b59b6", "כשל פירעון (1)": "#f56bbe"} # סגול לתקין, כתום לכשל
     )
     
     fig5.update_layout(title_x=0.5, xaxis_title="קטגוריית הלוואה", yaxis_title="סך כל ההון המושקע בתיק ($)")
