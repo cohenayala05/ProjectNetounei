@@ -198,40 +198,66 @@ with tab4:
 # ==========================================
 # לשונית 5 - שאלה 5
 # ==========================================
-with tab5:
-    st.header("שאלה 5: אסטרטגיית גיוון ותמהיל תיק ההלוואות")
-    st.subheader("ניתוח הקצאת הון כולל ($) ותמהיל סיכונים לפי מטרת ההלוואה ופילוח מגדרי")
-    
-    # רכיב כפתורי רדיו (Radio Buttons) אופקיים לבחירת מגדר
-    selected_gender = st.radio(
-        "סנן את תמהיל הפורטפוליו לפי מגדר הלווה:",
-        ["הצג הכל", "woman", "man"],
-        horizontal=True
-    )
-    
-    # סינון הנתונים לפי המגדר שנבחר
-    if selected_gender != "הצג הכל":
-        filtered_data_q5 = [row for row in data if row["Gender"] == selected_gender]
-    else:
-        filtered_data_q5 = data
-        
-    # בניית גרף עמודות הסוכם את סך הכסף המצטבר בכל ענף (הקצאת תקציב אבסולוטית)
-    fig5 = px.histogram(
-        filtered_data_q5,
-        x="Loan Intent",
-        y="Loan Amount", # מפעיל את הגרף על גובה ההלוואה הכספי
-        color="סטטוס הלוואה",
-        histfunc="sum",   # פונקציית קסם! במקום לספור שורות, היא סוכמת את סך כל הדולרים בתיק!
-        title=f"הקצאת הון כולל ($) לפי קטגוריית הלוואה (מגדר מיושם: {selected_gender})",
-        labels={
-            "Loan Intent": "מטרת ההלוואה (Loan Intent)", 
-            "Loan Amount": "סך הון מושקע בתיק ($)",
-            "סטטוס הלוואה": "סטטוס הלוואה"
-        },
-       
-        color_discrete_map={0: "#9b59b6", 1: "#f56bbe"}
-       # color_discrete_map={"תקין (0)": "#9b59b6", "כשל פירעון (1)": "#f56bbe"} # סגול לתקין, כתום לכשל
-    )
-    
-    fig5.update_layout(title_x=0.5, xaxis_title="קטגוריית הלוואה", yaxis_title="סך כל ההון המושקע בתיק ($)")
-    st.plotly_chart(fig5, use_container_width=True)
+with tab5: 
+
+    st.header("שאלה 5: אסטרטגיית גיוון ותמהיל תיק ההלוואות") 
+
+    st.subheader("ניתוח הקצאת הון כולל ($) ותמהיל סיכונים לפי מטרת ההלוואה ופילוח מגדרי") 
+
+     
+
+    # רכיב כפתורי רדיו (Radio Buttons) אופקיים לבחירת מגדר 
+
+    selected_gender = st.radio( 
+
+        "סנן את תמהיל הפורטפוליו לפי מגדר הלווה:", 
+
+        ["הצג הכל", "female", "male"], 
+
+        horizontal=True 
+
+    ) 
+
+    # סינון הנתונים לפי המגדר שנבחר 
+
+    if selected_gender != "הצג הכל": 
+
+        filtered_data_q5 = [row for row in data if row["Gender"] == selected_gender] 
+
+    else: 
+
+        filtered_data_q5 = data      
+
+    # בניית גרף עמודות הסוכם את סך הכסף המצטבר בכל ענף (הקצאת תקציב אבסולוטית) 
+
+    fig5 = px.histogram( 
+
+        filtered_data_q5, 
+
+        x="Loan Intent", 
+
+        y="Loan Amount", # מפעיל את הגרף על גובה ההלוואה הכספי 
+
+        color="סטטוס הלוואה", 
+
+        histfunc="sum",   # פונקציית קסם! במקום לספור שורות, היא סוכמת את סך כל הדולרים בתיק! 
+
+        title=f"הקצאת הון כולל ($) לפי קטגוריית הלוואה (מגדר מיושם: {selected_gender})", 
+
+        labels={ 
+
+            "Loan Intent": "מטרת ההלוואה (Loan Intent)",  
+
+            "Loan Amount": "סך הון מושקע בתיק ($)", 
+
+            "סטטוס הלוואה": "סטטוס הלוואה" 
+
+        }, 
+
+        color_discrete_map={"תקין (0)": "#9b59b6", "כשל פירעון (1)": "#f56bbe"} # סגול לתקין, כתום לכשל 
+
+    ) 
+
+    fig5.update_layout(title_x=0.5, xaxis_title="קטגוריית הלוואה", yaxis_title="סך כל ההון המושקע בתיק ($)") 
+
+    st.plotly_chart(fig5, use_container_width=True) 
